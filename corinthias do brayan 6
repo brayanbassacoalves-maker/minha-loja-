@@ -1,0 +1,883 @@
+<!--
+COLE ESSE CÓDIGO COMPLETO NO VS CODE
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Corinthians Oficial</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#111;
+    color:white;
+}
+
+/* MENU */
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:black;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:2px solid white;
+    z-index:1000;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#aaa;
+}
+
+.usuario{
+    background:white;
+    color:black;
+    padding:10px 20px;
+    border-radius:5px;
+    margin-left:20px;
+    font-weight:bold;
+}
+
+.carrinho-btn{
+    background:white;
+    color:black;
+    padding:10px 20px;
+    border-radius:5px;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1518604666860-9ed391f76460?q=80&w=1600');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:25px;
+    margin-bottom:30px;
+}
+
+.btn{
+    background:white;
+    color:black;
+    padding:15px 35px;
+    border-radius:5px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* SEÇÕES */
+
+section{
+    padding:120px 50px 80px;
+}
+
+.titulo{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:50px;
+}
+
+/* HISTORIA */
+
+.historia{
+    max-width:1000px;
+    margin:auto;
+    line-height:2;
+    font-size:18px;
+}
+
+.historia img{
+    width:100%;
+    max-width:800px;
+    border-radius:10px;
+    margin-top:30px;
+}
+
+/* TREINO */
+
+.treino{
+    text-align:center;
+}
+
+.treino img{
+    width:100%;
+    max-width:900px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+/* PRODUTOS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#1c1c1c;
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid #333;
+}
+
+.card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+    text-align:center;
+}
+
+.preco{
+    color:#00ff88;
+    font-size:24px;
+    margin:15px 0;
+    font-weight:bold;
+}
+
+button{
+    background:white;
+    color:black;
+    border:none;
+    padding:12px 25px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* FORM */
+
+.formulario{
+    max-width:500px;
+    margin:auto;
+    background:#1b1b1b;
+    padding:30px;
+    border-radius:10px;
+}
+
+.formulario input{
+    width:100%;
+    padding:15px;
+    margin-bottom:20px;
+    border:none;
+    border-radius:5px;
+}
+
+/* CARRINHO */
+
+.carrinho{
+    position:fixed;
+    right:-450px;
+    top:0;
+    width:420px;
+    height:100vh;
+    background:#1b1b1b;
+    padding:20px;
+    overflow:auto;
+    transition:0.4s;
+    z-index:2000;
+    border-left:2px solid white;
+}
+
+.carrinho.ativo{
+    right:0;
+}
+
+.item{
+    background:#222;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+}
+
+.total{
+    font-size:25px;
+    margin-top:20px;
+    color:#00ff88;
+}
+
+.remover{
+    background:red;
+    color:white;
+}
+
+/* PAGAMENTO */
+
+.pagamento{
+    display:none;
+    margin-top:20px;
+}
+
+.pagamento select,
+.pagamento input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:5px;
+    margin-bottom:15px;
+}
+
+.qrcode{
+    display:none;
+    text-align:center;
+}
+
+.qrcode img{
+    width:250px;
+    margin-top:20px;
+    border-radius:10px;
+}
+
+/* POPUP */
+
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:3000;
+}
+
+.popup-content{
+    background:white;
+    color:black;
+    padding:40px;
+    border-radius:10px;
+    text-align:center;
+    width:90%;
+    max-width:400px;
+}
+
+/* FOOTER */
+
+footer{
+    background:black;
+    text-align:center;
+    padding:30px;
+    border-top:2px solid white;
+}
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .carrinho{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<header>
+
+<div class="logo">
+CORINTHIANS
+</div>
+
+<nav>
+
+<a href="#inicio">Início</a>
+
+<a href="#historia">História</a>
+
+<a href="#treino">Treino</a>
+
+<a href="#produtos">Produtos</a>
+
+<a href="#cadastro" id="linkCadastro">
+Cadastro
+</a>
+
+<a href="#" class="carrinho-btn"
+onclick="abrirCarrinho()">
+
+🛒 Carrinho (<span id="contador">0</span>)
+
+</a>
+
+<span class="usuario" id="usuario">
+Visitante
+</span>
+
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+<div>
+
+<h1>Sport Club Corinthians Paulista</h1>
+
+<p>O Time do Povo</p>
+
+<a href="#produtos" class="btn">
+Comprar Agora
+</a>
+
+</div>
+
+</section>
+
+<!-- HISTORIA -->
+
+<section id="historia">
+
+<h2 class="titulo">
+História do Corinthians
+</h2>
+
+<div class="historia">
+
+<p>
+O Sport Club Corinthians Paulista foi fundado em 1º de setembro de 1910.
+O clube nasceu no bairro do Bom Retiro, em São Paulo.
+Foi criado por um grupo de operários apaixonados por futebol.
+O nome Corinthians veio de um time inglês chamado Corinthian FC.
+Desde o começo, o clube representava o povo humilde.
+O Corinthians rapidamente conquistou muitos torcedores.
+Seu primeiro título paulista veio em 1914.
+O clube cresceu muito durante os anos seguintes.
+A torcida corinthiana se tornou uma das maiores do mundo.
+O Corinthians sempre foi conhecido pela raça em campo.
+Em 1977, o clube conquistou um título histórico paulista.
+Esse título encerrou um jejum de quase 23 anos.
+Milhões de torcedores comemoraram aquele momento.
+Nos anos 80 surgiu a Democracia Corinthiana.
+Esse movimento marcou a história do futebol brasileiro.
+Jogadores como Sócrates participaram dessa fase.
+O Corinthians conquistou o primeiro Brasileirão em 1990.
+Depois vieram vários títulos importantes.
+O clube ganhou a Copa do Brasil diversas vezes.
+Em 2000 conquistou o primeiro Mundial da FIFA.
+O título foi vencido no Maracanã.
+A torcida fez uma festa inesquecível.
+Em 2012 o Corinthians viveu o maior ano da história.
+O clube conquistou a Libertadores invicto.
+Depois venceu o Chelsea no Mundial de Clubes.
+O gol de Paolo Guerrero marcou aquele jogo histórico.
+A Neo Química Arena virou a casa oficial do clube.
+O estádio recebeu jogos da Copa do Mundo de 2014.
+Hoje o Corinthians possui milhões de torcedores.
+O clube é conhecido como o Time do Povo.
+Sua história é marcada por paixão, luta e conquistas.
+</p>
+
+<img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=1200">
+
+</div>
+
+</section>
+
+<!-- TREINO -->
+
+<section id="treino">
+
+<h2 class="titulo">
+Treino Ao Vivo
+</h2>
+
+<div class="treino">
+
+<p>
+Confira imagens do treino do Timão.
+</p>
+
+<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?q=80&w=1400">
+
+</div>
+
+</section>
+
+<!-- PRODUTOS -->
+
+<section id="produtos">
+
+<h2 class="titulo">
+Produtos Oficiais
+</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200">
+
+<div class="card-content">
+
+<h3>Camisa Oficial</h3>
+
+<div class="preco">
+R$ 299,90
+</div>
+
+<button onclick="adicionarCarrinho('Camisa Oficial',299.90)">
+Adicionar
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200">
+
+<div class="card-content">
+
+<h3>Tênis Corinthians</h3>
+
+<div class="preco">
+R$ 399,90
+</div>
+
+<button onclick="adicionarCarrinho('Tênis Corinthians',399.90)">
+Adicionar
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200">
+
+<div class="card-content">
+
+<h3>Moletom Corinthians</h3>
+
+<div class="preco">
+R$ 320,00
+</div>
+
+<button onclick="adicionarCarrinho('Moletom Corinthians',320)">
+Adicionar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CADASTRO -->
+
+<section id="cadastro">
+
+<h2 class="titulo">
+Cadastro
+</h2>
+
+<div class="formulario">
+
+<input type="text"
+id="nomeCadastro"
+placeholder="Seu Nome">
+
+<input type="email"
+placeholder="Seu Email">
+
+<input type="password"
+placeholder="Sua Senha">
+
+<button onclick="cadastrar()">
+Criar Conta
+</button>
+
+</div>
+
+</section>
+
+<!-- CARRINHO -->
+
+<div class="carrinho" id="carrinho">
+
+<button onclick="fecharCarrinho()">
+Fechar
+</button>
+
+<br><br>
+
+<h2>
+🛒 Seu Carrinho
+</h2>
+
+<br>
+
+<div id="itensCarrinho"></div>
+
+<div class="total" id="total">
+Total: R$ 0
+</div>
+
+<!-- PAGAMENTO -->
+
+<div class="pagamento" id="pagamento">
+
+<h3>
+Forma de Pagamento
+</h3>
+
+<br>
+
+<select id="formaPagamento"
+onchange="mostrarMetodoPagamento()">
+
+<option>PIX</option>
+
+<option>Débito</option>
+
+<option>Crédito</option>
+
+</select>
+
+<!-- QR CODE PIX -->
+
+<div class="qrcode" id="qrcodePix">
+
+<h3>
+Escaneie o QR Code PIX
+</h3>
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=CorinthiansPix">
+
+</div>
+
+<!-- CARTÃO -->
+
+<div id="cartaoInfo" style="display:none;">
+
+<input type="text"
+placeholder="Nome no Cartão">
+
+<input type="text"
+placeholder="Número do Cartão">
+
+<input type="text"
+placeholder="Validade">
+
+<input type="text"
+placeholder="CVV">
+
+</div>
+
+</div>
+
+<button onclick="mostrarPagamento()">
+Finalizar Compra
+</button>
+
+<button style="background:#00ff88;"
+onclick="comprarAgora()">
+
+Confirmar Compra
+
+</button>
+
+</div>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<h2 id="mensagemPopup">
+Compra realizada!
+</h2>
+
+<br>
+
+<button onclick="fecharPopup()">
+Fechar
+</button>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 Corinthians Oficial
+</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let carrinho = [];
+
+let total = 0;
+
+function adicionarCarrinho(nome, preco){
+
+    carrinho.push({
+        nome:nome,
+        preco:preco
+    });
+
+    total += preco;
+
+    atualizarCarrinho();
+
+}
+
+function removerItem(index){
+
+    total -= carrinho[index].preco;
+
+    carrinho.splice(index,1);
+
+    atualizarCarrinho();
+
+}
+
+function atualizarCarrinho(){
+
+    let itens =
+    document.getElementById("itensCarrinho");
+
+    itens.innerHTML = "";
+
+    carrinho.forEach((produto,index) => {
+
+        itens.innerHTML += `
+
+        <div class="item">
+
+        <h3>${produto.nome}</h3>
+
+        <p>
+        R$ ${produto.preco.toFixed(2)}
+        </p>
+
+        <button class="remover"
+        onclick="removerItem(${index})">
+
+        Remover
+
+        </button>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("total").innerHTML =
+    "Total: R$ " + total.toFixed(2);
+
+    document.getElementById("contador").innerHTML =
+    carrinho.length;
+
+}
+
+function abrirCarrinho(){
+
+    document.getElementById("carrinho")
+    .classList.add("ativo");
+
+}
+
+function fecharCarrinho(){
+
+    document.getElementById("carrinho")
+    .classList.remove("ativo");
+
+}
+
+function mostrarPagamento(){
+
+    if(carrinho.length == 0){
+
+        alert("Carrinho vazio!");
+
+        return;
+
+    }
+
+    document.getElementById("pagamento")
+    .style.display = "block";
+
+    mostrarMetodoPagamento();
+
+}
+
+function mostrarMetodoPagamento(){
+
+    let metodo =
+    document.getElementById("formaPagamento").value;
+
+    if(metodo == "PIX"){
+
+        document.getElementById("qrcodePix")
+        .style.display = "block";
+
+        document.getElementById("cartaoInfo")
+        .style.display = "none";
+
+    }else{
+
+        document.getElementById("qrcodePix")
+        .style.display = "none";
+
+        document.getElementById("cartaoInfo")
+        .style.display = "block";
+
+    }
+
+}
+
+function comprarAgora(){
+
+    if(carrinho.length == 0){
+
+        alert("Carrinho vazio!");
+
+        return;
+
+    }
+
+    let forma =
+    document.getElementById("formaPagamento").value;
+
+    document.getElementById("popup")
+    .style.display = "flex";
+
+    document.getElementById("mensagemPopup")
+    .innerHTML =
+    "Compra realizada com " + forma + "!";
+
+    carrinho = [];
+
+    total = 0;
+
+    atualizarCarrinho();
+
+}
+
+function cadastrar(){
+
+    let nome =
+    document.getElementById("nomeCadastro").value;
+
+    if(nome == ""){
+
+        alert("Digite seu nome!");
+
+        return;
+
+    }
+
+    document.getElementById("usuario")
+    .innerHTML = nome;
+
+    document.getElementById("linkCadastro")
+    .style.display = "none";
+
+    document.getElementById("cadastro")
+    .style.display = "none";
+
+    document.getElementById("popup")
+    .style.display = "flex";
+
+    document.getElementById("mensagemPopup")
+    .innerHTML =
+    "Cadastro realizado com sucesso!";
+
+}
+
+function fecharPopup(){
+
+    document.getElementById("popup")
+    .style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
